@@ -1,6 +1,6 @@
 # 🌤️ Clima
 
-**Interface moderna de previsão do tempo** - Aplicação web focada em exibir informações climáticas de forma clara, com design minimalista, efeito glassmorphism e layout responsivo.
+**Interface moderna de previsão do tempo** – Aplicação web que exibe informações climáticas de forma clara, com design minimalista, efeito glassmorphism e layout responsivo.
 
 <div align="center">
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
@@ -9,26 +9,49 @@
   <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
 </div>
 
-## Link para o site
-Hospedado gratuitamente pelo Vercel, acesse pelo link que fica ao lado dos arquivos ou clicando abaixo:
+## 🔗 Acessar o site
+
+Hospedado gratuitamente na Vercel:
 
 <div align="center">
 
-[![Deployed on Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://clima-blue-two.vercel.app/)
+**[clima-blue-two.vercel.app](https://clima-blue-two.vercel.app/)**
 
 </div>
 
-## Captura de tela
+## 📸 Captura de tela
 
 <div align="center">
-  <img src="imagens/captura-de-tela.webp" alt="captura de tela" width="100%"/>
+  <img src="imagens/captura-de-tela.webp" alt="Cartão de previsão do tempo exibindo temperatura, vento e umidade" width="100%" />
 </div>
 
-## Funcionalidades
+## ✨ Funcionalidades
 
-* **Geolocalização automática** – Detecta a posição do usuário via API do navegador; usa coordenadas de Limeira/SP como fallback caso seja negada.
-* **Dados em tempo real** – Consome a [API Ninjas Weather](https://api-ninjas.com/api/weather) para obter temperatura, vento, direção e umidade atualizados.
-* **Ícone dinâmico** – Alterna entre sol, nuvem e lua de acordo com o horário e a umidade.
-* **Relógio ao vivo** – Hora exibida no header atualizada a cada segundo.
-* **Design Responsivo** – Layout adaptável para diferentes tamanhos de tela.
-* **Glassmorphism** – Uso de transparência, blur e bordas suaves para uma UI moderna.
+* **Geolocalização automática** – detecta a posição do usuário via API do navegador; usa coordenadas de Limeira/SP como alternativa caso seja negada ou indisponível
+* **Dados em tempo real** – consome a [API Ninjas Weather](https://api-ninjas.com/api/weather) para obter temperatura, vento, direção e umidade atuais
+* **Direção do vento legível** – graus convertidos também em ponto cardeal (ex.: "270° (O)")
+* **Ícone dinâmico** – alterna entre sol, nuvem e lua de acordo com o horário e a umidade
+* **Relógio ao vivo** – hora exibida no cabeçalho, atualizada a cada segundo
+* **Tratamento de falhas** – mensagem visível na interface caso a API não responda
+* **Design responsivo** – layout adaptável para diferentes tamanhos de tela
+
+## 🛠️ Tecnologias
+
+- HTML5
+- CSS3 (glassmorphism, Flexbox, unidades dinâmicas de viewport)
+- JavaScript (Geolocation API, Fetch API)
+
+## ▶️ Como executar localmente
+
+O site é estático e não depende de build. Basta abrir o `index.html` no navegador ou servir a pasta raiz do projeto (recomendado, pois os caminhos são absolutos):
+
+```bash
+# na raiz do projeto
+python -m http.server 8080
+# depois acesse http://localhost:8080
+```
+
+## ⚠️ Observações
+
+- A chave da API Ninjas está embutida no código-cliente por se tratar de um projeto educacional; em produção, o ideal é usar um proxy no servidor ou restrições de domínio na conta da API.
+- A permissão de localização do navegador é opcional: sem ela, o site exibe o clima de Limeira/SP.
