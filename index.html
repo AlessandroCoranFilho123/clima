@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+      content="Previsão do tempo em tempo real: temperatura, vento, direção e umidade da sua região, com geolocalização automática.">
     <title>Clima</title>
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="icon" type="image/x-icon" href="imagens/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/imagens/favicon.ico">
 </head>
 
 <body>
@@ -14,15 +16,15 @@
     <div class="clima-card">
         <header>
             <div class="localizacao">
-                <img src="imagens/localizacao.webp" alt="Localização">
+                <img src="/imagens/localizacao.webp" alt="">
                 <span>Carregando...</span>
             </div>
-            <h2 class="hora">16:00</h2>
+            <p class="hora">16:00</p>
         </header>
 
-        <main class="main-info">
+        <main class="main-info" aria-live="polite">
             <div>
-                <img class="sol-icon" src="imagens/sol.svg" alt="Ícone do tempo">
+                <img class="sol-icon" src="/imagens/sol.svg" alt="Ícone do tempo">
             </div>
             <div>
                 <h1 class="temperatura">--°</h1>
@@ -32,21 +34,21 @@
 
         <footer class="detalhes">
             <div class="detalhes-item">
-                <img src="imagens/vento.webp" alt="Vento">
+                <img src="/imagens/vento.webp" alt="">
                 <div class="data">
                     <span class="label">Vento</span>
                     <span class="valor vento">--</span>
                 </div>
             </div>
             <div class="detalhes-item">
-                <img src="imagens/direcao.webp" alt="Direção">
+                <img src="/imagens/direcao.webp" alt="">
                 <div class="data">
                     <span class="label">Direção</span>
                     <span class="valor direcao">--</span>
                 </div>
             </div>
             <div class="detalhes-item">
-                <img src="imagens/umidade.webp" alt="Umidade">
+                <img src="/imagens/umidade.webp" alt="">
                 <div class="data">
                     <span class="label">Umidade</span>
                     <span class="valor umidade">--</span>

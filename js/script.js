@@ -1,3 +1,5 @@
+// Chave de API pública embutida no cliente (projeto educacional).
+// Em aplicações reais, prefira um proxy server-side ou restrições de domínio na conta da API.
 const API_KEY = "gtYL4JB2Mi5Q5ItJPfzL7DlBXSXN1zNGoSnLwtJI";
 
 const fallbackCoords = {
@@ -12,21 +14,26 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 async function fetchCityName(lat, lon) {
-    const response = await fetch(
-        `https://api.api-ninjas.com/v1/reversegeocoding?lat=${lat}&lon=${lon}`,
-        { headers: { "X-Api-Key": API_KEY } }
-    );
-    const data = await response.json();
-    if (data && data[0]) {
-        const city = data[0].name;
-        const state = data[0].state ?? "";
-        updateLocationName(`${city}, ${state}`);
+    try {
+        const response = await fetch(
+            `https://api.api-ninjas.com/v1/reversegeocoding?lat=${lat}&lon=${lon}`,
+            { headers: { "X-Api-Key": API_KEY } }
+        );
+        if (!response.ok) return;
+
+        const data = await response.json();
+        if (data && data[0]) {
+            const city = data[0].name;
+            const state = data[0].state ?? "";
+            updateLocationName(state ? `${city}, ${state}` : city);
+        }
+    } catch (error) {
+        console.warn("Não foi possível obter o nome da cidade:", error);
     }
 }
 
 function initWeather() {
     if (!navigator.geolocation) {
-        console.warn("Geolocalização não suportada");
         useFallback();
         return;
     }
@@ -37,10 +44,7 @@ function initWeather() {
             fetchCityName(latitude, longitude);
             fetchWeather(latitude, longitude);
         },
-        error => {
-            console.warn("Usuário negou localização ou erro:", error);
-            useFallback();
-        },
+        () => useFallback(),
         {
             timeout: 5000
         }
@@ -49,7 +53,7 @@ function initWeather() {
 
 function useFallback() {
     fetchWeather(fallbackCoords.lat, fallbackCoords.lon);
-    updateLocationName("Limeira, SP (fallback)");
+    updateLocationName("Limeira, SP");
 }
 
 async function fetchWeather(lat, lon) {
@@ -68,14 +72,20 @@ async function fetchWeather(lat, lon) {
             throw new Error(`Erro HTTP: ${response.status}`);
         }
 
-        const data = await response.json();
-        console.log("Weather data:", data);
-
-        updateUI(data);
+        updateUI(await response.json());
 
     } catch (error) {
         console.error("Erro ao buscar clima:", error);
+        showError();
     }
+}
+
+function showError() {
+    const descricao = document.querySelector(".descricao");
+    if (descricao) descricao.textContent = "Não foi possível carregar o clima.";
+
+    const icon = document.querySelector(".sol-icon");
+    if (icon) icon.alt = "Condição do tempo indisponível";
 }
 
 function updateUI(data) {
@@ -83,11 +93,21 @@ function updateUI(data) {
 
     document.querySelector(".temperatura").textContent = `${data.temp}°`;
     document.querySelector(".vento").textContent = `${data.wind_speed} km/h`;
-    document.querySelector(".direcao").textContent = `${data.wind_degrees}°`;
+    document.querySelector(".direcao").textContent = formatWindDirection(data.wind_degrees);
     document.querySelector(".umidade").textContent = `${data.humidity}%`;
     document.querySelector(".descricao").textContent = getWeatherDescription(data);
 
     updateWeatherIcon(data);
+}
+
+/**
+ * Converte a direção do vento em graus para o ponto cardeal correspondente.
+ */
+function formatWindDirection(degrees) {
+    const cardinals = ["N", "NE", "L", "SE", "S", "SO", "O", "NO"];
+    const index = Math.round((degrees % 360) / 45) % 8;
+    const cardinal = cardinals[index];
+    return cardinal ? `${degrees}° (${cardinal})` : `${degrees}°`;
 }
 
 function getWeatherDescription(data) {
@@ -113,13 +133,16 @@ function updateWeatherIcon(data) {
 
     if (hour >= 18 || hour <= 5) {
         icon.src = "/imagens/lua.svg";
+        icon.alt = "Ícone indicando noite";
         return;
     }
 
     if (data.humidity > 80) {
         icon.src = "/imagens/nublado.svg";
+        icon.alt = "Ícone indicando céu nublado";
     } else {
         icon.src = "/imagens/sol.svg";
+        icon.alt = "Ícone indicando céu limpo";
     }
 }
 
