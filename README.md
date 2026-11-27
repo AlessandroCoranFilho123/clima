@@ -28,7 +28,8 @@ Hospedado gratuitamente na Vercel:
 ## ✨ Funcionalidades
 
 * **Geolocalização automática** – detecta a posição do usuário via API do navegador; usa coordenadas de Limeira/SP como alternativa caso seja negada ou indisponível
-* **Dados em tempo real** – consome a [API Ninjas Weather](https://api-ninjas.com/api/weather) para obter temperatura, vento, direção e umidade atuais
+* **Dados em tempo real** – consome a [Open-Meteo](https://open-meteo.com/) para obter temperatura, vento, direção e umidade atuais
+* **Nome da cidade** – geocodificação reversa via [Nominatim](https://nominatim.openstreetmap.org/) (OpenStreetMap), em português
 * **Direção do vento legível** – graus convertidos também em ponto cardeal (ex.: "270° (O)")
 * **Ícone dinâmico** – alterna entre sol, nuvem e lua de acordo com o horário e a umidade
 * **Relógio ao vivo** – hora exibida no cabeçalho, atualizada a cada segundo
@@ -38,7 +39,7 @@ Hospedado gratuitamente na Vercel:
 ## 🛠️ Tecnologias
 
 - HTML5
-- CSS3 (glassmorphism, Flexbox, unidades dinâmicas de viewport)
+- CSS3 (Flexbox, unidades dinâmicas de viewport)
 - JavaScript (Geolocation API, Fetch API)
 
 ## ▶️ Como executar localmente
@@ -53,5 +54,5 @@ python -m http.server 8080
 
 ## ⚠️ Observações
 
-- A chave da API Ninjas está embutida no código-cliente por se tratar de um projeto educacional; em produção, o ideal é usar um proxy no servidor ou restrições de domínio na conta da API.
+- As APIs usadas (Open-Meteo e Nominatim) são públicas e não exigem chave de acesso — não há segredos no código.
 - A permissão de localização do navegador é opcional: sem ela, o site exibe o clima de Limeira/SP.

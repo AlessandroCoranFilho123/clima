@@ -1,7 +1,5 @@
-// Chave de API pública embutida no cliente (projeto educacional).
-// Em aplicações reais, prefira um proxy server-side ou restrições de domínio na conta da API.
-const API_KEY = "gtYL4JB2Mi5Q5ItJPfzL7DlBXSXN1zNGoSnLwtJI";
-
+// Fontes de dados sem chave de API:
+// clima via Open-Meteo, nome da cidade via Nominatim (OpenStreetMap).
 const fallbackCoords = {
     lat: -22.5645,
     lon: -47.4010
@@ -16,15 +14,18 @@ document.addEventListener("DOMContentLoaded", () => {
 async function fetchCityName(lat, lon) {
     try {
         const response = await fetch(
-            `https://api.api-ninjas.com/v1/reversegeocoding?lat=${lat}&lon=${lon}`,
-            { headers: { "X-Api-Key": API_KEY } }
+            `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=jsonv2&accept-language=pt-BR`
         );
         if (!response.ok) return;
 
         const data = await response.json();
-        if (data && data[0]) {
-            const city = data[0].name;
-            const state = data[0].state ?? "";
+        const address = data?.address;
+        if (!address) return;
+
+        const city = address.city ?? address.town ?? address.village ?? address.municipality;
+        const state = address.state ?? "";
+
+        if (city) {
             updateLocationName(state ? `${city}, ${state}` : city);
         }
     } catch (error) {
@@ -59,20 +60,20 @@ function useFallback() {
 async function fetchWeather(lat, lon) {
     try {
         const response = await fetch(
-            `https://api.api-ninjas.com/v1/weather?lat=${lat}&lon=${lon}`,
-            {
-                method: "GET",
-                headers: {
-                    "X-Api-Key": API_KEY
-                }
-            }
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+            `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m`
         );
 
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
         }
 
-        updateUI(await response.json());
+        const data = await response.json();
+        if (!data.current) {
+            throw new Error("Resposta sem dados de clima atual");
+        }
+
+        updateUI(data.current);
 
     } catch (error) {
         console.error("Erro ao buscar clima:", error);
@@ -91,10 +92,10 @@ function showError() {
 function updateUI(data) {
     if (!data) return;
 
-    document.querySelector(".temperatura").textContent = `${data.temp}°`;
-    document.querySelector(".vento").textContent = `${data.wind_speed} km/h`;
-    document.querySelector(".direcao").textContent = formatWindDirection(data.wind_degrees);
-    document.querySelector(".umidade").textContent = `${data.humidity}%`;
+    document.querySelector(".temperatura").textContent = `${Math.round(data.temperature_2m)}°`;
+    document.querySelector(".vento").textContent = `${Math.round(data.wind_speed_10m)} km/h`;
+    document.querySelector(".direcao").textContent = formatWindDirection(Math.round(data.wind_direction_10m));
+    document.querySelector(".umidade").textContent = `${Math.round(data.relative_humidity_2m)}%`;
     document.querySelector(".descricao").textContent = getWeatherDescription(data);
 
     updateWeatherIcon(data);
@@ -111,8 +112,8 @@ function formatWindDirection(degrees) {
 }
 
 function getWeatherDescription(data) {
-    const temp = data.temp;
-    const humidity = data.humidity;
+    const temp = data.temperature_2m;
+    const humidity = data.relative_humidity_2m;
     const hour = new Date().getHours();
 
     if (hour >= 18 || hour <= 5) return "Noite";
@@ -137,7 +138,7 @@ function updateWeatherIcon(data) {
         return;
     }
 
-    if (data.humidity > 80) {
+    if (data.relative_humidity_2m > 80) {
         icon.src = "/imagens/nublado.svg";
         icon.alt = "Ícone indicando céu nublado";
     } else {
