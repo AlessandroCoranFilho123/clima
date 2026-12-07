@@ -1,4 +1,4 @@
-# 🌤️ Clima
+# Clima
 
 **Interface moderna de previsão do tempo** – Aplicação web que exibe informações climáticas de forma clara, com design minimalista, efeito glassmorphism e layout responsivo.
 
@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
 </div>
 
-## 🔗 Acessar o site
+## Acessar o site
 
 Hospedado gratuitamente na Vercel:
 
@@ -19,13 +19,13 @@ Hospedado gratuitamente na Vercel:
 
 </div>
 
-## 📸 Captura de tela
+## Captura de tela
 
 <div align="center">
   <img src="imagens/captura-de-tela.webp" alt="Cartão de previsão do tempo exibindo temperatura, vento e umidade" width="100%" />
 </div>
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 * **Geolocalização automática** – detecta a posição do usuário via API do navegador; usa coordenadas de Limeira/SP como alternativa caso seja negada ou indisponível
 * **Dados em tempo real** – consome a [Open-Meteo](https://open-meteo.com/) para obter temperatura, vento, direção e umidade atuais
@@ -36,13 +36,13 @@ Hospedado gratuitamente na Vercel:
 * **Tratamento de falhas** – mensagem visível na interface caso a API não responda
 * **Design responsivo** – layout adaptável para diferentes tamanhos de tela
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 - HTML5
 - CSS3 (Flexbox, unidades dinâmicas de viewport)
 - JavaScript (Geolocation API, Fetch API)
 
-## ▶️ Como executar localmente
+## Como executar localmente
 
 O site é estático e não depende de build. Basta abrir o `index.html` no navegador ou servir a pasta raiz do projeto (recomendado, pois os caminhos são absolutos):
 
@@ -52,7 +52,7 @@ python -m http.server 8080
 # depois acesse http://localhost:8080
 ```
 
-## ⚠️ Observações
+## Observações
 
 - As APIs usadas (Open-Meteo e Nominatim) são públicas e não exigem chave de acesso — não há segredos no código.
 - A permissão de localização do navegador é opcional: sem ela, o site exibe o clima de Limeira/SP.
